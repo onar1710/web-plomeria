@@ -1,0 +1,657 @@
+<!-- ====================================== Banner de Aceptación de Cookies ===================================== -->
+<div class="cookie-banner" id="cookieBanner">
+    <div class="cookie-banner-container">
+        <div class="cookie-content">
+            <div class="cookie-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                </svg>
+            </div>
+            <div class="cookie-text">
+                <h3>Usamos Cookies</h3>
+                <p>Utilizamos cookies propias y de terceros para mejorar tu experiencia en nuestro sitio web de plomería. Al continuar navegando, aceptas nuestra <a href="politica-cookies.html" target="_blank">Política de Cookies</a>.</p>
+            </div>
+        </div>
+        <div class="cookie-buttons">
+            <button class="cookie-btn cookie-btn-accept" id="acceptCookies">Aceptar Todas</button>
+            <button class="cookie-btn cookie-btn-reject" id="rejectCookies">Rechazar</button>
+            <button class="cookie-btn cookie-btn-settings" id="cookieSettings">Configurar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Panel de Configuración de Cookies -->
+<div class="cookie-settings-panel" id="cookieSettingsPanel">
+    <div class="cookie-settings-container">
+        <div class="cookie-settings-header">
+            <h3>Configuración de Cookies</h3>
+            <button class="cookie-settings-close" id="closeSettings">&times;</button>
+        </div>
+        <div class="cookie-settings-content">
+            <div class="cookie-category">
+                <div class="cookie-category-header">
+                    <label class="cookie-toggle">
+                        <input type="checkbox" id="essentialCookies" checked disabled>
+                        <span class="cookie-toggle-slider"></span>
+                    </label>
+                    <div class="cookie-category-info">
+                        <h4>Cookies Esenciales</h4>
+                        <p>Necesarias para el funcionamiento básico del sitio web.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cookie-category">
+                <div class="cookie-category-header">
+                    <label class="cookie-toggle">
+                        <input type="checkbox" id="analyticsCookies" checked>
+                        <span class="cookie-toggle-slider"></span>
+                    </label>
+                    <div class="cookie-category-info">
+                        <h4>Cookies de Análisis</h4>
+                        <p>Nos ayudan a entender cómo usas nuestro sitio para mejorarlo.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cookie-category">
+                <div class="cookie-category-header">
+                    <label class="cookie-toggle">
+                        <input type="checkbox" id="marketingCookies">
+                        <span class="cookie-toggle-slider"></span>
+                    </label>
+                    <div class="cookie-category-info">
+                        <h4>Cookies de Marketing</h4>
+                        <p>Se utilizan para mostrarte anuncios relevantes de nuestros servicios.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cookie-settings-footer">
+            <button class="cookie-btn cookie-btn-save" id="saveCookieSettings">Guardar Preferencias</button>
+        </div>
+    </div>
+</div>
+
+<style>
+/* ====================================== Banner de Cookies CSS ====================================== */
+.cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #1228E1 0%, #1e40af 100%);
+    color: white;
+    z-index: 10000;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-top: 3px solid #FF2424;
+}
+
+.cookie-banner.show {
+    transform: translateY(0);
+}
+
+.cookie-banner-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.cookie-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+}
+
+.cookie-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.cookie-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: white;
+}
+
+.cookie-text h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-family: "Outfit", serif;
+    color: white;
+}
+
+.cookie-text p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+    font-family: "Outfit", serif;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 600px;
+}
+
+.cookie-text a {
+    color: #FF2424;
+    text-decoration: underline;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.cookie-text a:hover {
+    color: white;
+}
+
+.cookie-buttons {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.cookie-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: "Outfit", serif;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    min-width: 120px;
+}
+
+.cookie-btn-accept {
+    background: #FF2424;
+    color: white;
+    border-radius: 25px 0 25px 25px;
+}
+
+.cookie-btn-accept:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 36, 36, 0.3);
+}
+
+.cookie-btn-reject {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.cookie-btn-reject:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.cookie-btn-settings {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cookie-btn-settings:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Panel de Configuración de Cookies */
+.cookie-settings-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.cookie-settings-panel.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cookie-settings-container {
+    background: white;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.cookie-settings-panel.show .cookie-settings-container {
+    transform: scale(1);
+}
+
+.cookie-settings-header {
+    background: linear-gradient(135deg, #1228E1 0%, #1e40af 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid #FF2424;
+}
+
+.cookie-settings-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    font-family: "Outfit", serif;
+}
+
+.cookie-settings-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+.cookie-settings-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.cookie-settings-content {
+    padding: 25px;
+}
+
+.cookie-category {
+    margin-bottom: 25px;
+}
+
+.cookie-category-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cookie-category-info h4 {
+    margin: 0 0 5px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1228E1;
+    font-family: "Outfit", serif;
+}
+
+.cookie-category-info p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+    line-height: 1.4;
+    font-family: "Outfit", serif;
+}
+
+/* Toggle Switch */
+.cookie-toggle {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.cookie-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.cookie-toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 26px;
+}
+
+.cookie-toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+.cookie-toggle input:checked + .cookie-toggle-slider {
+    background-color: #1228E1;
+}
+
+.cookie-toggle input:disabled + .cookie-toggle-slider {
+    background-color: #1228E1;
+    opacity: 0.7;
+}
+
+.cookie-toggle input:checked + .cookie-toggle-slider:before {
+    transform: translateX(24px);
+}
+
+.cookie-settings-footer {
+    padding: 20px 25px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.cookie-btn-save {
+    background: #FF2424;
+    color: white;
+    border-radius: 25px 0 25px 25px;
+}
+
+.cookie-btn-save:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 36, 36, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .cookie-banner-container {
+        flex-direction: column;
+        gap: 20px;
+        padding: 15px;
+    }
+    
+    .cookie-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .cookie-text p {
+        max-width: 100%;
+    }
+    
+    .cookie-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+    
+    .cookie-btn {
+        width: 100%;
+        min-width: auto;
+    }
+    
+    .cookie-settings-container {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    .cookie-category-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .cookie-toggle {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 480px) {
+    .cookie-banner-container {
+        padding: 12px;
+    }
+    
+    .cookie-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .cookie-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .cookie-text h3 {
+        font-size: 16px;
+    }
+    
+    .cookie-text p {
+        font-size: 13px;
+    }
+    
+    .cookie-btn {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+    
+    .cookie-settings-header {
+        padding: 20px;
+    }
+    
+    .cookie-settings-content {
+        padding: 20px;
+    }
+}
+
+/* Animaciones adicionales */
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.cookie-banner.show {
+    animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Efecto de partículas sutiles en el fondo */
+.cookie-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="70" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+    background-size: 100px 100px;
+    opacity: 0.3;
+    pointer-events: none;
+}
+</style>
+
+<script>
+// ====================================== JavaScript para Banner de Cookies ======================================
+document.addEventListener('DOMContentLoaded', function() {
+    const cookieBanner = document.getElementById('cookieBanner');
+    const acceptBtn = document.getElementById('acceptCookies');
+    const rejectBtn = document.getElementById('rejectCookies');
+    const settingsBtn = document.getElementById('cookieSettings');
+    const settingsPanel = document.getElementById('cookieSettingsPanel');
+    const closeSettingsBtn = document.getElementById('closeSettings');
+    const saveSettingsBtn = document.getElementById('saveCookieSettings');
+    
+    // Verificar si ya se aceptaron las cookies
+    if (!localStorage.getItem('cookieConsent')) {
+        setTimeout(() => {
+            cookieBanner.classList.add('show');
+        }, 1000);
+    }
+    
+    // Función para establecer cookies
+    function setCookie(name, value, days) {
+        const date = new Date();
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        const expires = "expires=" + date.toUTCString();
+        document.cookie = name + "=" + value + ";" + expires + ";path=/";
+    }
+    
+    // Función para obtener cookies
+    function getCookie(name) {
+        const nameEQ = name + "=";
+        const ca = document.cookie.split(';');
+        for(let i = 0; i < ca.length; i++) {
+            let c = ca[i];
+            while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+            if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+        }
+        return null;
+    }
+    
+    // Aceptar todas las cookies
+    acceptBtn.addEventListener('click', function() {
+        localStorage.setItem('cookieConsent', 'accepted');
+        localStorage.setItem('cookieSettings', JSON.stringify({
+            essential: true,
+            analytics: true,
+            marketing: true
+        }));
+        
+        // Establecer cookies
+        setCookie('cookieConsent', 'accepted', 365);
+        setCookie('analyticsCookies', 'true', 365);
+        setCookie('marketingCookies', 'true', 365);
+        
+        cookieBanner.classList.remove('show');
+        
+        // Aquí puedes activar Google Analytics, Facebook Pixel, etc.
+        console.log('Cookies aceptadas - Activando servicios de terceros');
+    });
+    
+    // Rechazar cookies no esenciales
+    rejectBtn.addEventListener('click', function() {
+        localStorage.setItem('cookieConsent', 'rejected');
+        localStorage.setItem('cookieSettings', JSON.stringify({
+            essential: true,
+            analytics: false,
+            marketing: false
+        }));
+        
+        setCookie('cookieConsent', 'rejected', 365);
+        setCookie('analyticsCookies', 'false', 365);
+        setCookie('marketingCookies', 'false', 365);
+        
+        cookieBanner.classList.remove('show');
+        
+        console.log('Cookies no esenciales rechazadas');
+    });
+    
+    // Abrir panel de configuración
+    settingsBtn.addEventListener('click', function() {
+        settingsPanel.classList.add('show');
+        
+        // Cargar configuración guardada
+        const savedSettings = localStorage.getItem('cookieSettings');
+        if (savedSettings) {
+            const settings = JSON.parse(savedSettings);
+            document.getElementById('analyticsCookies').checked = settings.analytics;
+            document.getElementById('marketingCookies').checked = settings.marketing;
+        }
+    });
+    
+    // Cerrar panel de configuración
+    closeSettingsBtn.addEventListener('click', function() {
+        settingsPanel.classList.remove('show');
+    });
+    
+    // Cerrar panel al hacer clic fuera
+    settingsPanel.addEventListener('click', function(e) {
+        if (e.target === settingsPanel) {
+            settingsPanel.classList.remove('show');
+        }
+    });
+    
+    // Guardar configuración personalizada
+    saveSettingsBtn.addEventListener('click', function() {
+        const settings = {
+            essential: true,
+            analytics: document.getElementById('analyticsCookies').checked,
+            marketing: document.getElementById('marketingCookies').checked
+        };
+        
+        localStorage.setItem('cookieConsent', 'custom');
+        localStorage.setItem('cookieSettings', JSON.stringify(settings));
+        
+        // Establecer cookies según la configuración
+        setCookie('cookieConsent', 'custom', 365);
+        setCookie('analyticsCookies', settings.analytics ? 'true' : 'false', 365);
+        setCookie('marketingCookies', settings.marketing ? 'true' : 'false', 365);
+        
+        settingsPanel.classList.remove('show');
+        cookieBanner.classList.remove('show');
+        
+        console.log('Configuración de cookies guardada:', settings);
+        
+        // Activar o desactivar servicios según la configuración
+        if (settings.analytics) {
+            console.log('Activando Google Analytics');
+        }
+        if (settings.marketing) {
+            console.log('Activando Facebook Pixel y otros servicios de marketing');
+        }
+    });
+    
+    // Función para verificar el estado de las cookies
+    function checkCookieStatus() {
+        const consent = localStorage.getItem('cookieConsent');
+        if (consent) {
+            console.log('Estado de cookies:', consent);
+            return consent;
+        }
+        return null;
+    }
+    
+    // Inicializar el estado de las cookies
+    checkCookieStatus();
+});
+</script>
